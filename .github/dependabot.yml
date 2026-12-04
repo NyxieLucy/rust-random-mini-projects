@@ -1,0 +1,22 @@
+version: 2
+updates:
+  - package-ecosystem: cargo
+    directory: "/dashboard"
+    schedule:
+      interval: weekly
+  - package-ecosystem: cargo
+    directory: "/quote_board"
+    schedule:
+      interval: weekly
+  - package-ecosystem: cargo
+    directory: "/salary_management"
+    schedule:
+      interval: weekly
+  - package-ecosystem: cargo
+    directory: "/to_do_list"
+    schedule:
+      interval: weekly
+  - package-ecosystem: github-actions
+    directory: "/"
+    schedule:
+      interval: weekly

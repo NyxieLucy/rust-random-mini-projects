@@ -1,0 +1,31 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: clippy
+      - uses: Swatinem/rust-cache@v2
+      - name: clippy, test, and build every mini project
+        run: |
+          set -euo pipefail
+          shopt -s nullglob
+          for manifest in */Cargo.toml; do
+            echo "::group::${manifest}"
+            cargo clippy --manifest-path "$manifest" --all-targets
+            cargo test --manifest-path "$manifest" --all-targets
+            cargo build --manifest-path "$manifest" --release
+            echo "::endgroup::"
+          done
